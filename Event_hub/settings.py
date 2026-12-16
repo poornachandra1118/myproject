@@ -134,13 +134,13 @@ MEDIA_ROOT = BASE_DIR / 'media'
 MAILERS={
     "default":{
         'BACKEND':"django.core.mail.backends.console.EmailBackend",
-        "OPTIONS":{
-            "host":'smtp.gmail.com',
-            "port":587,
-            "username":'poornanit417@gmail.com',
-            "password":'pfpa eysx rabl vpxo',
-            'use_tls':True  #transport Layer Security
-        }
+        # "OPTIONS":{
+        #     "host":'smtp.gmail.com',
+        #     "port":587,
+        #     "username":'poornanit417@gmail.com',
+        #     "password":'pfpa eysx rabl vpxo',
+        #     'use_tls':True  #transport Layer Security
+        # }
     }
 }
 
