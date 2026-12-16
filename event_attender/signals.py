@@ -53,6 +53,7 @@ def my_registration_post_save(sender,instance,created,**kwarg):
                     message,
                     settings.DEFAULT_FROM_EMAIL,
                     [email],
+                fail_silently=True,
                 )
         
     else:

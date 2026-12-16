@@ -23,9 +23,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure--lm&u#5sncqj3k5^ycmmu)m%@@k1)-2v3#spp0^l#n&kerpk*n'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['yourusername.pythonanywhere.com', '127.0.0.1', 'localhost']
+
+CSRF_TRUSTED_ORIGINS = ['https://yourusername.pythonanywhere.com']
 
 
 # Application definition
@@ -119,21 +121,19 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 
-STATIC_URL = 'static/'
-
-STATICFILES_DIRS=[
-    BASE_DIR/'static_files'
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [
+    BASE_DIR / 'static_files',
 ]
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-import os
-
-MEDIA_URL='media/'
-MEDIA_ROOT=os.path.join(BASE_DIR/'media')
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 
 MAILERS={
     "default":{
-        'BACKEND':"django.core.mail.backends.smtp.EmailBackend",
+        'BACKEND':"django.core.mail.backends.console.EmailBackend",
         "OPTIONS":{
             "host":'smtp.gmail.com',
             "port":587,

@@ -70,9 +70,10 @@ def All_events(req):
             x.save()
             my_reg_status=MyRegistrations.objects.filter(Event_id_id=x.Event_id,Ticket_status='Present').exists()
             if my_reg_status:
-                reg=MyRegistrations.objects.get(Event_id_id=x.Event_id,Ticket_status='Present')
-                reg.Ticket_status='Past'
-                reg.save()
+                reg=MyRegistrations.objects.filter(Event_id_id=x.Event_id,Ticket_status='Present').update(
+                    Ticket_status='Past'
+                )
+                
         # if req.method=='GET' and 'search' in req.GET:
         #     search_value      =req.GET.get('search') 
             

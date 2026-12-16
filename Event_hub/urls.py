@@ -18,9 +18,10 @@ from django.contrib import admin
 from django.urls import path,include
 from django.conf.urls.static import static
 from Event_hub import settings
-
+from django.views.generic import RedirectView
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('',RedirectView.as_view(url='/attendee/',permanent=False)),
     path('attendee/',include('event_attender.urls')),
     
 ]+static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)
