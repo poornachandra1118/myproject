@@ -27,7 +27,7 @@ DEBUG = False
 
 ALLOWED_HOSTS = ['poornachandra123.pythonanywhere.com', '127.0.0.1', 'localhost']
 
-CSRF_TRUSTED_ORIGINS = ['https://yourusername.pythonanywhere.com']
+CSRF_TRUSTED_ORIGINS = ['https://poornachandra123.pythonanywhere.com']
 
 
 # Application definition
